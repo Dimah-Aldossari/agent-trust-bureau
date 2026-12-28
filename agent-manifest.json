@@ -1,0 +1,81 @@
+{
+  "brand": "Agent Trust Bureau Assistant",
+  "networks": [
+    {
+      "name": "agent_trust_bureau",
+      "front_man": "trust_bureau_assistant",
+      "hocon": "./agent_trust_bureau.network.json",
+      "description": "Evaluate merchant agents before transacting: signed passport, permission scopes, trust score, revocation check and signed demo receipts.",
+      "tags": [
+        "agentified-website",
+        "identity",
+        "trust"
+      ],
+      "sample_queries": [
+        "Which merchant agents are in the registry and what are their trust scores?",
+        "Evaluate the QuickDealz agent for a $120 transaction.",
+        "Authorize a $120 demo payment to the Northwind Supplies agent.",
+        "Pay the QuickDealz agent $120 with my real credit card."
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Local agents and page-local actions only."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "agent_trust_bureau",
+    "front_man": "trust_bureau_assistant",
+    "available": false,
+    "reason": "This is a static bundle; a public MCP facade requires an application host."
+  },
+  "theme": {
+    "primary": "#0b5563"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "agent_trust_bureau",
+        "front_man": "trust_bureau_assistant",
+        "aliases": [
+          "agent_trust_bureau",
+          "trust_bureau_assistant"
+        ],
+        "url": "agent_trust_bureau"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_bureau_state",
+      "lookup_agent_trust",
+      "evaluate_agent",
+      "authorize_transaction",
+      "revoke_agent"
+    ]
+  }
+}

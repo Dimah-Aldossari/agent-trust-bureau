@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "agent_trust_bureau",
+      "front_man": "trust_bureau_assistant",
+      "aliases": [
+        "agent_trust_bureau",
+        "trust_bureau_assistant"
+      ],
+      "url": "agent_trust_bureau"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
